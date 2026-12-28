@@ -17,8 +17,9 @@
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
   </div>
+  <div id="bursts" aria-hidden="true"></div>
 
-  <main>
+  <main id="countdown">
     <p class="eyebrow">A little countdown</p>
     <h1>For my love</h1>
     <p class="date">December 29</p>
@@ -42,10 +43,64 @@
         <small>Seconds</small>
       </article>
     </section>
-
-    <p class="wish" id="wish" hidden>Happy birthday, my love. Today is all yours.</p>
   </main>
 
-  <script src="script.js"></script>
+  <main id="story" class="story" hidden>
+    <p class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+
+    <section class="scene is-active" data-scene="hello">
+      <p class="eyebrow">December 29</p>
+      <h1>Happy birthday, my love</h1>
+      <p class="note">The waiting is over. This next part is only for you.</p>
+      <button class="heart-button" id="open-story" type="button">
+        <span class="heart-shape" aria-hidden="true"></span>
+        Touch the heart
+      </button>
+    </section>
+
+    <section class="scene" data-scene="letter" hidden>
+      <p class="eyebrow">A letter</p>
+      <h2>Something I saved for today</h2>
+      <button class="envelope" id="envelope" type="button" aria-expanded="false">
+        <span class="flap" aria-hidden="true"></span>
+        <span class="seal">Open me</span>
+      </button>
+      <article class="letter" id="letter" hidden>
+        <p>My love,</p>
+        <p>The days before this were only the quiet part. You are the part I look forward to.</p>
+        <p>Happy birthday. I hope today feels as warm as you make ordinary days feel.</p>
+        <p class="sign">I love you.</p>
+      </article>
+      <button class="next" id="to-notes" type="button" hidden>Keep going</button>
+    </section>
+
+    <section class="scene" data-scene="notes" hidden>
+      <p class="eyebrow">Five things</p>
+      <h2>Tap each heart</h2>
+      <div class="note-grid" id="notes">
+        <button type="button" data-line="Your laugh is my favorite sound." aria-label="First note">♥</button>
+        <button type="button" data-line="I feel at home when you are near." aria-label="Second note">♥</button>
+        <button type="button" data-line="You are gentle in ways I still notice." aria-label="Third note">♥</button>
+        <button type="button" data-line="I would choose you again tomorrow." aria-label="Fourth note">♥</button>
+        <button type="button" data-line="Loving you is the easiest true thing I know." aria-label="Fifth note">♥</button>
+      </div>
+      <p class="revealed" id="revealed" aria-live="polite">Choose one.</p>
+      <button class="next" id="to-final" type="button" hidden>One last thing</button>
+    </section>
+
+    <section class="scene" data-scene="final" hidden>
+      <p class="eyebrow">Always</p>
+      <h2>Press and hold</h2>
+      <p class="note">Stay with it until the heart is full.</p>
+      <button class="hold" id="hold" type="button" aria-describedby="love-line">
+        <span class="hold-fill" id="hold-fill"></span>
+        <span class="heart-shape" aria-hidden="true"></span>
+      </button>
+      <p class="love-line" id="love-line" hidden>I love you.</p>
+      <p class="hint" id="hint">You can also tap the page and leave a heart behind.</p>
+    </section>
+  </main>
+
+  <script src="script.js?v=2"></script>
 </body>
 </html>
